@@ -140,8 +140,6 @@ jobs:
       - name: Build
         env:
           CROSS_CONTAINER_ENGINE: docker
-          # job runs inside a container on the Gitea runner: let cross map its paths via the docker host
-          CROSS_CONTAINER_IN_CONTAINER: "true"
           APP_VERSION: ${{ steps.build.outputs.version }}
         run: |
           cross build --locked --target ${{ matrix.platform.target }} --release
