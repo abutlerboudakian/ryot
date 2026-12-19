@@ -1,12 +1,11 @@
-use std::sync::Arc;
+use std::{sync::Arc, time::Duration};
 
 use anilist_provider::AnilistService;
 use anyhow::Result;
 use audible_provider::AudibleService;
 use common_models::BackendError;
 use common_utils::{
-    PAGE_SIZE, PEOPLE_SEARCH_SOURCES, TWO_FACTOR_BACKUP_CODES_COUNT, convert_naive_to_utc,
-    get_base_http_client, ryot_log,
+    PAGE_SIZE, PEOPLE_SEARCH_SOURCES, TWO_FACTOR_BACKUP_CODES_COUNT, get_base_http_client, ryot_log,
 };
 use dependent_models::{
     ApplicationCacheKey, ApplicationCacheValue, CoreDetails, CoreDetailsProviderSpecifics,
@@ -19,16 +18,14 @@ use enum_models::{
     ExerciseEquipment, ExerciseForce, ExerciseLevel, ExerciseLot, ExerciseMechanic, ExerciseMuscle,
     MediaLot, MediaSource,
 };
-use env_utils::{APP_VERSION, UNKEY_ROOT_KEY};
+use env_utils::APP_VERSION;
 use futures::try_join;
 use igdb_provider::IgdbService;
 use itertools::Itertools;
 use itunes_provider::ITunesService;
-use nest_struct::nest_struct;
 use oidc_utils::create_oidc_client;
-use reqwest::header::{AUTHORIZATION, HeaderValue};
-use sea_orm::{Iterable, prelude::Date};
-use serde::{Deserialize, Serialize};
+use sea_orm::{Iterable, prelude::DateTimeUtc};
+use serde::Deserialize;
 use supporting_service::SupportingService;
 use tmdb_provider::TmdbService;
 use tvdb_provider::TvdbService;
